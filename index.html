@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* Apply the saved theme before first paint to avoid a flash. */
+try {
+  var saved = JSON.parse(localStorage.getItem('lingo-ai') || 'null');
+  if (saved && saved.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+} catch (e) {}
+</script>
+<title>Lingo AI — speak it, read it, get corrected</title>
+<meta name="description" content="A language practice partner in your browser: real-world roleplay that adapts to your level, short stories and quizzes, vocabulary with nuance notes and flashcards, and grammar coaching on tense, structure and politeness. Speak or type — corrections and popovers in your own language.">
+<meta name="keywords" content="language practice AI, roleplay language learning, grammar correction, vocabulary flashcards, language tutor, speak a language, bring your own AI">
+<meta name="author" content="AIKit">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" id="themeColor" content="#f4f2ea">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://jctansg.github.io/lingo-ai/">
+<link rel="alternate" hreflang="en" href="https://jctansg.github.io/lingo-ai/">
+<link rel="alternate" hreflang="zh" href="https://jctansg.github.io/lingo-ai/zh.html">
+<link rel="alternate" hreflang="hi" href="https://jctansg.github.io/lingo-ai/hi.html">
+<link rel="alternate" hreflang="es" href="https://jctansg.github.io/lingo-ai/es.html">
+<link rel="alternate" hreflang="fr" href="https://jctansg.github.io/lingo-ai/fr.html">
+<link rel="alternate" hreflang="id" href="https://jctansg.github.io/lingo-ai/id.html">
+<link rel="alternate" hreflang="pt" href="https://jctansg.github.io/lingo-ai/pt.html">
+<link rel="alternate" hreflang="ru" href="https://jctansg.github.io/lingo-ai/ru.html">
+<link rel="alternate" hreflang="ar" href="https://jctansg.github.io/lingo-ai/ar.html">
+<link rel="alternate" hreflang="ja" href="https://jctansg.github.io/lingo-ai/ja.html">
+<link rel="alternate" hreflang="ko" href="https://jctansg.github.io/lingo-ai/ko.html">
+<link rel="alternate" hreflang="vn" href="https://jctansg.github.io/lingo-ai/vn.html">
+<link rel="alternate" hreflang="x-default" href="https://jctansg.github.io/lingo-ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jctansg.github.io/lingo-ai/">
+<meta property="og:title" content="Lingo AI — speak it, read it, get corrected">
+<meta property="og:description" content="Roleplay real scenes, read short stories, drill vocabulary and get grammar coaching — with on-device speech.">
+<meta property="og:site_name" content="AIKit">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://jctansg.github.io/lingo-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Lingo AI — a language practice partner in your browser: roleplay, stories, vocabulary and grammar coaching.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lingo AI — speak it, read it, get corrected">
+<meta name="twitter:description" content="Roleplay real scenes, read short stories, drill vocabulary and get grammar coaching — with on-device speech.">
+<meta name="twitter:image" content="https://jctansg.github.io/lingo-ai/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "url": "https://jctansg.github.io/lingo-ai/",
+  "inLanguage": "en",
+  "name": "Lingo AI",
+  "description": "A language practice partner in your browser: real-world roleplay that adapts to your level, short stories and quizzes, vocabulary with nuance notes and flashcards, and grammar coaching on tense, structure and politeness.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Levelled roleplay scenes with an in-character partner",
+    "Short stories with quizzes and full translations",
+    "Vocabulary lists with nuance notes and flashcards",
+    "Grammar coaching on tense, structure and register",
+    "On-device speech: browser voices out, Whisper dictation in",
+    "Bring your own OpenAI-compatible AI endpoint",
+    "Private by default — chats stay in this browser"
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%279%27%20fill%3D%27%231f5b55%27%2F%3E%3Cg%20transform%3D%27scale%280.8%29%27%20fill%3D%27none%27%20stroke%3D%27%23f6f2e8%27%20stroke-width%3D%272.1%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%276%27%20y%3D%278%27%20width%3D%2728%27%20height%3D%2717%27%20rx%3D%276%27%2F%3E%3Cpath%20d%3D%27M14%2025L10%2032%2020%2025%27%2F%3E%3Ctext%20x%3D%2720%27%20y%3D%2721%27%20text-anchor%3D%27middle%27%20font-family%3D%27Inter%2Csystem-ui%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27700%27%20fill%3D%27%23f6f2e8%27%20stroke%3D%27none%27%3EAa%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar">
+    <div class="brand">
+      <span class="brandMark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(0.6)"><rect x="6" y="8" width="28" height="17" rx="6"/><path d="M14 25L10 32 20 25"/><text x="20" y="21" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="currentColor" stroke="none">Aa</text></g></svg>
+      </span>
+      <span class="brandText"><b>Lingo AI</b></span>
+    </div>
+    <div class="barRight">
+      <button class="langPill" id="langPill" type="button" title="Change language and level" data-i18n-attr="title:setup.titleAttr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
+      </button>
+      <button class="statusPill" id="statusPill" type="button" title="Open AI settings" data-i18n-attr="title:status.pillTitle"><i></i><span id="statusText" data-i18n="status.noAi">No AI</span></button>
+      <button class="btn primary tiny connectBtn" id="connectBtn" type="button" hidden>
+        <svg class="connectIco" viewBox="5 1 14 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+        <span class="connectTxt" data-i18n="connect.btn">Connect your AI</span><span class="connectShort">AI</span>
+      </button>
+      <div class="lang-select" id="langSelect">
+        <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="lang-full">English</span><span class="lang-code">EN</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" hidden>
+          <li role="option" data-value="index.html" data-full="English" data-code="EN" aria-selected="true">English</li>
+          <li role="option" data-value="zh.html" data-full="中文" data-code="ZH" aria-selected="false">中文</li>
+          <li role="option" data-value="hi.html" data-full="हिन्दी" data-code="HI" aria-selected="false">हिन्दी</li>
+          <li role="option" data-value="es.html" data-full="Español" data-code="ES" aria-selected="false">Español</li>
+          <li role="option" data-value="fr.html" data-full="Français" data-code="FR" aria-selected="false">Français</li>
+          <li role="option" data-value="id.html" data-full="Bahasa Indonesia" data-code="ID" aria-selected="false">Bahasa Indonesia</li>
+          <li role="option" data-value="pt.html" data-full="Português" data-code="PT" aria-selected="false">Português</li>
+          <li role="option" data-value="ru.html" data-full="Русский" data-code="RU" aria-selected="false">Русский</li>
+          <li role="option" data-value="ar.html" data-full="العربية" data-code="AR" aria-selected="false">العربية</li>
+          <li role="option" data-value="ja.html" data-full="日本語" data-code="JA" aria-selected="false">日本語</li>
+          <li role="option" data-value="ko.html" data-full="한국어" data-code="KO" aria-selected="false">한국어</li>
+          <li role="option" data-value="vn.html" data-full="Tiếng Việt" data-code="VN" aria-selected="false">Tiếng Việt</li>
+        </ul>
+      </div>
+      <button class="shareBtn" id="shareBtn" type="button" data-i18n-attr="aria-label:nav.share;title:nav.share" aria-label="Share" title="Share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="shareTxt" data-i18n="nav.share">Share</span>
+      </button>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle">
+        <svg class="iconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4L7 7M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="iconMoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="iconBtn" id="settingsBtn" type="button" aria-label="AI settings" title="AI settings" data-i18n-attr="aria-label:settings.aria;title:settings.aria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1 data-i18n="hero.h1">Say it before you need it.</h1>
+    <p data-i18n="hero.p">Practise a real scene, read a story at your level, drill the words you keep forgetting — and get corrected in your own language. Type or speak; the tutor meets you where you are.</p>
+  </div>
+
+  <div class="learner" id="learnerBar">
+    <button type="button" id="editSetup" data-i18n-html="learner.line">You are learning <b id="pillLearn">Spanish</b> · <span id="pillLevel">Beginner</span> · You speak <span id="pillNative">English</span></button>
+    <span id="pillTip" data-i18n="learner.tip">tap to change</span>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Mode" data-i18n-attr="aria-label:tabs.aria">
+    <button type="button" role="tab" data-tab="roleplay" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 1 1-3.3-6.4L21 4l-1 4.2"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+      <span data-i18n="tab.roleplay">Roleplay</span>
+    </button>
+    <button type="button" role="tab" data-tab="story" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h7M8 10.5h5"/></svg>
+      <span data-i18n="tab.story">Stories</span>
+    </button>
+    <button type="button" role="tab" data-tab="words" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="14" rx="2"/><path d="M7 3h10a2 2 0 0 1 2 2v14"/><path d="M6.5 10h5M9 10v6"/></svg>
+      <span data-i18n="tab.words">Words</span>
+    </button>
+    <button type="button" role="tab" data-tab="grammar" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l4-1 9.5-9.5a2.1 2.1 0 0 0-3-3L5 15z"/><path d="M4 21h16"/></svg>
+      <span data-i18n="tab.grammar">Grammar</span>
+    </button>
+  </div>
+
+  <!-- ======================= ROLEPLAY ======================= -->
+  <section id="paneRoleplay" role="tabpanel">
+    <section class="card" id="rpSetup">
+      <div class="field">
+        <label data-i18n="rp.pickScene">Pick a scene</label>
+        <div class="scenes" id="scenes"></div>
+      </div>
+      <div class="field">
+        <label for="rpDetail" data-i18n-html="rp.detail">Scene detail <span class="opt">optional</span></label>
+        <input class="input" id="rpDetail" type="text">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="rpTheirRole" data-i18n-html="rp.their">They play <span class="opt">optional</span></label>
+          <input class="input" id="rpTheirRole" type="text">
+        </div>
+        <div class="field">
+          <label for="rpYourRole" data-i18n-html="rp.your">You play <span class="opt">optional</span></label>
+          <input class="input" id="rpYourRole" type="text">
+        </div>
+      </div>
+      <button class="btn primary big" id="rpStart" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+        <span data-i18n="rp.start">Start the roleplay</span>
+      </button>
+      <p class="hintLine"><span data-i18n-html="rp.hintLine">The partner speaks only <span class="learnName">Spanish</span> and adjusts to your level. You can answer by typing or speaking.</span></p>
+    </section>
+
+    <section id="rpRoom" hidden>
+      <div class="card" style="display:flex;align-items:center;gap:10px;padding:11px 14px;margin-bottom:12px">
+        <b id="rpSceneName" style="font-size:13px">Restaurant</b>
+        <span id="rpSceneGoal" style="font-size:11.5px;color:var(--muted);flex:1"></span>
+        <button class="btn ghost tiny" id="rpRestart" type="button" data-i18n="rp.restart">Restart</button>
+      </div>
+
+      <div class="chat" id="rpChat" aria-live="polite"></div>
+
+      <div class="rpDock">
+      <div id="rpHint" class="hintBox" hidden></div>
+      <form class="composer" id="rpForm">
+        <button class="iconBtn" id="rpMic" type="button" aria-label="Speak your answer" title="Speak your answer" data-i18n-attr="aria-label:rp.mic;title:rp.mic">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>
+        </button>
+        <textarea class="input" id="rpInput" rows="1" data-i18n-attr="placeholder:rp.inputPh;aria-label:rp.inputAria" placeholder="Answer in Spanish…" aria-label="Your reply"></textarea>
+        <button class="btn primary" id="rpSend" type="submit" data-send><span data-i18n="common.send">Send</span></button>
+      </form>
+      <p class="micNote" id="rpMicNote" hidden></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn ghost tiny" id="rpHintBtn" type="button" data-i18n="rp.hintBtn">I'm stuck — give me a hint</button>
+        <button class="btn ghost tiny" id="rpSlowBtn" type="button" data-i18n="rp.slowBtn">Repeat slowly</button>
+      </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ======================= STORIES ======================= -->
+  <section id="paneStory" role="tabpanel" hidden>
+    <section class="card">
+      <div class="grid2">
+        <div class="field">
+          <label for="storyType" data-i18n="story.format">Format</label>
+          <select class="input" id="storyType">
+            <option value="short story" data-i18n="story.fmtShort">Short story</option>
+            <option value="dialogue" data-i18n="story.fmtDialogue">Dialogue</option>
+            <option value="news snippet" data-i18n="story.fmtNews">News snippet</option>
+            <option value="text message thread" data-i18n="story.fmtTexts">Text messages</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="storyLength" data-i18n="story.length">Length</label>
+          <select class="input" id="storyLength">
+            <option value="130" data-i18n="story.lenShort">Short · ~130 words</option>
+            <option value="220" selected data-i18n="story.lenMed">Medium · ~220 words</option>
+            <option value="350" data-i18n="story.lenLong">Longer · ~350 words</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="storyTopic"><span data-i18n="story.topic">Topic</span> <span class="opt">optional</span></label>
+        <input class="input" id="storyTopic" type="text">
+      </div>
+      <div class="field">
+        <label for="storyNewWords"><span data-i18n="story.newWords">New words to weave in</span> <span class="opt">optional</span></label>
+        <input class="input" id="storyNewWords" type="text">
+      </div>
+      <button class="btn primary big" id="storyBtn" type="button" data-i18n="story.btn">Write it and quiz me</button>
+      <p class="hintLine"><span data-i18n-html="story.hintLine">Hover or tap an underlined word for its meaning in <span class="nativeName">English</span>.</span></p>
+    </section>
+    <div id="storyOut" hidden></div>
+  </section>
+
+  <!-- ======================= WORDS ======================= -->
+  <section id="paneWords" role="tabpanel" hidden>
+    <section class="card">
+      <div class="grid2">
+        <div class="field">
+          <label for="vocabTopic" data-i18n="vocab.topic">Topic</label>
+          <input class="input" id="vocabTopic" type="text">
+        </div>
+        <div class="field">
+          <label for="vocabCount" data-i18n="vocab.count">How many</label>
+          <select class="input" id="vocabCount">
+            <option value="8">8 <span data-i18n="vocab.words">words</span></option>
+            <option value="12" selected>12 <span data-i18n="vocab.words">words</span></option>
+            <option value="18">18 <span data-i18n="vocab.words">words</span></option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label><span data-i18n="vocab.diff">Difficulty</span> <span class="opt" data-i18n="vocab.diffOpt">relative to your level</span></label>
+        <select class="input" id="vocabLevelOffset">
+          <option value="-1" data-i18n="vocab.easy">A step easier</option>
+          <option value="0" selected data-i18n="vocab.atLevel">Right at my level</option>
+          <option value="1" data-i18n="vocab.hard">A step harder</option>
+        </select>
+      </div>
+      <button class="btn primary big" id="vocabBtn" type="button" data-i18n="vocab.btn">Build my word list</button>
+    </section>
+    <div id="vocabOut" hidden></div>
+  </section>
+
+  <!-- ======================= GRAMMAR ======================= -->
+  <section id="paneGrammar" role="tabpanel" hidden>
+    <section class="card">
+      <div class="field">
+        <label for="grText"><span data-i18n="gr.what">What you wrote</span> <span class="opt learnName">in Spanish</span></label>
+        <textarea class="input" id="grText" rows="4"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <button class="iconBtn" id="grMic" type="button" aria-label="Dictate" title="Dictate" data-i18n-attr="aria-label:gr.dictate;title:gr.dictate">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>
+          </button>
+          <button class="btn ghost tiny" id="grExample" type="button" data-i18n="gr.example">Use an example</button>
+        </div>
+        <p class="micNote" id="grMicNote" hidden></p>
+      </div>
+      <div class="field">
+        <label data-i18n="gr.focus">What should I focus on?</label>
+        <div class="scenes" style="grid-template-columns:1fr 1fr" id="grFocus"></div>
+      </div>
+      <button class="btn primary big" id="grBtn" type="button"><span data-i18n="gr.btn">Check my</span> <span class="learnName">Spanish</span></button>
+    </section>
+    <div id="grOut" hidden></div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="footIcons">
+    <button class="footIcon" id="footShare" type="button" data-i18n-attr="aria-label:foot.share;title:foot.share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+    <button class="footIcon" id="contactBtn" data-contact-open type="button" data-i18n-attr="aria-label:foot.contact;title:foot.contact" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></button>
+    <a class="footIcon" href="https://github.com/jctansg" target="_blank" rel="noopener" data-i18n-attr="aria-label:foot.gh;title:foot.gh" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+  </div>
+</footer>
+
+<!-- ======================= SETUP SHEET ======================= -->
+<div class="sheet" id="setupSheet" hidden>
+  <div class="sheetBackdrop" data-close-setup></div>
+  <div class="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="setupTitle" data-i18n="setup.title">What are we practising?</h2>
+        <p data-i18n="setup.sub">Your native language is only used for translations, corrections and explanations.</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-setup aria-label="Close" title="Close" data-i18n-attr="aria-label:common.close;title:common.close">✕</button>
+    </div>
+
+    <div class="field">
+      <label for="setLearn" data-i18n="setup.learning">I'm learning</label>
+      <select class="input" id="setLearn"></select>
+    </div>
+
+    <div class="field">
+      <label data-i18n="setup.level">My level</label>
+      <div class="segRow" id="setLevel" role="group" aria-label="Level" data-i18n-attr="aria-label:setup.levelAria">
+        <button type="button" data-level="beginner" aria-selected="true" data-i18n="level.beginner">Beginner</button>
+        <button type="button" data-level="intermediate" aria-selected="false" data-i18n="level.intermediate">Intermediate</button>
+        <button type="button" data-level="advanced" aria-selected="false" data-i18n="level.advanced">Advanced</button>
+      </div>
+      <p class="hintLine" id="levelHint"></p>
+    </div>
+
+    <div class="field">
+      <label for="setNative"><span data-i18n="setup.speak">I speak</span> <span class="opt" data-i18n="setup.nativeOpt">native language</span></label>
+      <select class="input" id="setNative"></select>
+    </div>
+
+    <div class="sheetFoot">
+      <button class="btn primary" id="setSave" type="button" data-i18n="setup.save">Start practising</button>
+      <button class="btn ghost" id="setCancel" type="button" data-i18n="common.cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= SETTINGS ======================= -->
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheetBackdrop" data-close-settings></div>
+  <form class="sheetPanel" id="settingsForm" novalidate aria-labelledby="settingsTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="settingsTitle" data-i18n="settings.title">AI settings</h2>
+        <p data-i18n="settings.sub">Any OpenAI-compatible chat completions API. A stronger model gives better corrections.</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-settings aria-label="Close settings" title="Close settings" data-i18n-attr="aria-label:settings.close;title:settings.close">✕</button>
+    </div>
+
+    <div class="field">
+      <label for="cfgUrl"><span data-i18n="settings.url">Base URL</span> <span class="opt">https://…</span></label>
+      <input class="input" id="cfgUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1">
+      <p class="hintLine"><span data-i18n="settings.endpoint">Endpoint:</span> <code id="cfgResolved">—</code></p>
+    </div>
+
+    <div class="field">
+      <label for="cfgKey"><span data-i18n="settings.key">API key</span> <span class="opt" data-i18n="settings.keyOpt">stored in this browser</span></label>
+      <div class="keyRow">
+        <input class="input" id="cfgKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+        <button class="btn ghost tiny" id="toggleKey" type="button" data-i18n="settings.show">Show</button>
+      </div>
+      <p class="hintLine" data-i18n="settings.keyHint">Leave blank for local servers that need no auth.</p>
+    </div>
+
+    <div class="field">
+      <label for="cfgModel"><span data-i18n="settings.model">Model</span> <span class="opt" data-i18n="settings.modelOpt">exact id</span></label>
+      <div class="keyRow">
+        <input class="input" id="cfgModel" type="text" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini">
+        <button class="btn ghost tiny" id="fetchModels" type="button" data-i18n="settings.list">List</button>
+      </div>
+      <div class="modelChips" id="modelChips" hidden></div>
+    </div>
+
+    <div class="field">
+      <label for="cfgTemp"><span data-i18n="settings.temp">Temperature</span> <span class="opt" data-i18n="settings.tempOpt">steadier ← → more creative</span></label>
+      <div class="keyRow" style="align-items:center">
+        <input id="cfgTemp" type="range" min="0" max="1.2" step="0.05" value="0.7" style="flex:1 1 auto;accent-color:var(--accent);height:24px">
+        <span id="cfgTempVal" style="font-family:var(--mono);font-size:11px;color:var(--ink-2);min-width:34px;text-align:right">0.70</span>
+      </div>
+    </div>
+
+    <div class="sheetFoot">
+      <button class="btn ghost" id="testConn" type="button" data-i18n="settings.test">Test connection</button>
+      <button class="btn primary" type="submit" data-i18n="settings.save">Save settings</button>
+      <div class="testResult" id="testResult"></div>
+    </div>
+
+    <p class="privacy" data-i18n-html="settings.privacy"><b>Privacy:</b> no backend. Your key, chats and results stay in this browser's localStorage, and requests go only to the endpoint you enter. Speech synthesis uses your browser's installed voices; dictation uses a Whisper model that runs on this device.</p>
+  </form>
+</div>
+
+<div class="wordPop" id="wordPop" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<!-- ============================ CONTACT ============================ -->
+<div class="sheet" id="contactSheet" hidden>
+  <div class="sheetBackdrop" data-close-contact></div>
+  <div class="sheetPanel contactPanel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="sheetHead">
+      <h2 id="contactTitle" data-i18n="contact.title">Contact</h2>
+      <button class="closeBtn" type="button" data-close-contact aria-label="Close" title="Close" data-i18n-attr="aria-label:common.close;title:common.close">✕</button>
+    </div>
+    <form id="contactForm" novalidate>
+      <label class="cField"><span data-i18n="contact.name">Name</span>
+        <input class="input" id="cfName" name="name" type="text" required maxlength="100" autocomplete="name">
+      </label>
+      <label class="cField"><span data-i18n="contact.email">Email</span>
+        <input class="input" id="cfEmail" name="email" type="email" required maxlength="200" autocomplete="email">
+      </label>
+      <label class="cField"><span data-i18n="contact.message">Message</span>
+        <textarea class="input" id="cfMessage" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+      </label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary cSend" id="cfSend" type="submit"><span data-i18n="contact.send">Send</span></button>
+      <p class="cStatus" id="contactStatus" role="status" hidden></p>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+<script>
+  // Register the service worker so the app shell is cached and the page
+  // keeps working without an internet connection. AI calls still go
+  // straight to the user's own endpoint.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
