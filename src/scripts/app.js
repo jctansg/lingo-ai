@@ -1,8 +1,8 @@
 /* ==================================================================
  * Lingo AI — roleplay · stories + quiz · vocabulary + flashcards · grammar coach.
- * ES module. UI strings come from ./i18n.js (t()) selected by <html lang>.
+ * ES module. UI strings come from ../lib/i18n.js (t()) selected by <html data-lang>.
  * ================================================================== */
-import { t, applyStaticI18n } from './i18n.js';
+import { t } from '../lib/i18n.js';
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -1954,13 +1954,13 @@ function wire(){
     const langItems = [...langMenu.querySelectorAll('li')];
     const langFull = langBtn.querySelector('.lang-full');
     const langCode = langBtn.querySelector('.lang-code');
-    const curFile = location.pathname.split('/').pop() || 'index.html';
+    const curLang = document.documentElement.dataset.lang || 'en';
         /**
      * Mark the current page's language in the menu and sync the button label.
      */
 const markLang = () => {
       langItems.forEach(li => {
-        const on = li.dataset.value === curFile;
+        const on = li.dataset.lang === curLang;
         li.setAttribute('aria-selected', on ? 'true' : 'false');
         if (on) { langFull.textContent = li.dataset.full; langCode.textContent = li.dataset.code; }
       });
@@ -2131,5 +2131,4 @@ if(firstRun){
 }
 restore();
 wire();
-applyStaticI18n();
 if(firstRun) openSetup();

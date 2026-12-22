@@ -1,0 +1,28 @@
+---
+import { translate } from '../lib/i18n.js';
+
+const { lang = 'en' } = Astro.props;
+const t = (key, vars) => translate(lang, key, vars);
+---
+
+<section id="paneGrammar" role="tabpanel" hidden>
+  <section class="card">
+    <div class="field">
+      <label for="grText"><span data-i18n="gr.what">{t('gr.what')}</span> <span class="opt learnName">in Spanish</span></label>
+      <textarea class="input" id="grText" rows="4"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="iconBtn" id="grMic" type="button" aria-label={t('gr.dictate')} title={t('gr.dictate')} data-i18n-attr="aria-label:gr.dictate;title:gr.dictate">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>
+        </button>
+        <button class="btn ghost tiny" id="grExample" type="button" data-i18n="gr.example">{t('gr.example')}</button>
+      </div>
+      <p class="micNote" id="grMicNote" hidden></p>
+    </div>
+    <div class="field">
+      <label data-i18n="gr.focus">{t('gr.focus')}</label>
+      <div class="scenes" style="grid-template-columns:1fr 1fr" id="grFocus"></div>
+    </div>
+    <button class="btn primary big" id="grBtn" type="button"><span data-i18n="gr.btn">{t('gr.btn')}</span> <span class="learnName">Spanish</span></button>
+  </section>
+  <div id="grOut" hidden></div>
+</section>

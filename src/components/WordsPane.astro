@@ -1,0 +1,35 @@
+---
+import { translate } from '../lib/i18n.js';
+
+const { lang = 'en' } = Astro.props;
+const t = (key, vars) => translate(lang, key, vars);
+---
+
+<section id="paneWords" role="tabpanel" hidden>
+  <section class="card">
+    <div class="grid2">
+      <div class="field">
+        <label for="vocabTopic" data-i18n="vocab.topic">{t('vocab.topic')}</label>
+        <input class="input" id="vocabTopic" type="text" />
+      </div>
+      <div class="field">
+        <label for="vocabCount" data-i18n="vocab.count">{t('vocab.count')}</label>
+        <select class="input" id="vocabCount">
+          <option value="8">8 <span data-i18n="vocab.words">{t('vocab.words')}</span></option>
+          <option value="12" selected>12 <span data-i18n="vocab.words">{t('vocab.words')}</span></option>
+          <option value="18">18 <span data-i18n="vocab.words">{t('vocab.words')}</span></option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label><span data-i18n="vocab.diff">{t('vocab.diff')}</span> <span class="opt" data-i18n="vocab.diffOpt">{t('vocab.diffOpt')}</span></label>
+      <select class="input" id="vocabLevelOffset">
+        <option value="-1" data-i18n="vocab.easy">{t('vocab.easy')}</option>
+        <option value="0" selected data-i18n="vocab.atLevel">{t('vocab.atLevel')}</option>
+        <option value="1" data-i18n="vocab.hard">{t('vocab.hard')}</option>
+      </select>
+    </div>
+    <button class="btn primary big" id="vocabBtn" type="button" data-i18n="vocab.btn">{t('vocab.btn')}</button>
+  </section>
+  <div id="vocabOut" hidden></div>
+</section>

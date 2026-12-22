@@ -2,12 +2,19 @@
  * i18n.js — translations for Lingo AI
  *
  * Dictionaries for en, zh, hi, es, fr, id, pt, ru, ar, ja, ko, vn plus
- * t(key, vars) with {name} interpolation and applyStaticI18n() which
- * translates markup marked with data-i18n / data-i18n-html / data-i18n-attr.
- * Language is read from <html lang>; English is the fallback.
+ * translate(lang, key, vars) for build-time rendering, t(key, vars) for
+ * runtime strings and applyStaticI18n() which translates markup marked
+ * with data-i18n / data-i18n-html / data-i18n-attr.
+ * Language is read from <html data-lang>; English is the fallback.
  */
 
-const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+function detectLang() {
+  if (typeof document === 'undefined') return 'en';
+  const code = document.documentElement.dataset.lang || (document.documentElement.lang || 'en').slice(0, 2);
+  return String(code).toLowerCase();
+}
+
+const LANG = detectLang();
 
 const STR = {
   en: {
@@ -3336,21 +3343,31 @@ const STR = {
   }
 };
 
-const dict = STR[LANG] || STR.en;
-
 /**
- * Translate a dictionary key for the page's language.
+ * Translate a dictionary key for an explicit language.
+ * @param {string} lang - language code (en, zh, hi, es, fr, id, pt, ru, ar, ja, ko, vn)
  * @param {string} key - dictionary key (e.g. 'nav.share')
  * @param {object} [vars] - optional {name} placeholder substitutions
  * @returns {string} translated string; falls back to English, then the key itself
  */
-export function t(key, vars) {
+export function translate(lang, key, vars) {
+  const dict = STR[lang] || STR.en;
   let s = dict[key] !== undefined ? dict[key] : STR.en[key];
   if (s === undefined) s = key;
   if (vars) {
     for (const k in vars) s = s.split('{' + k + '}').join(String(vars[k]));
   }
   return s;
+}
+
+/**
+ * Translate a dictionary key for the current page's language.
+ * @param {string} key - dictionary key (e.g. 'nav.share')
+ * @param {object} [vars] - optional {name} placeholder substitutions
+ * @returns {string} translated string
+ */
+export function t(key, vars) {
+  return translate(LANG, key, vars);
 }
 
 /**

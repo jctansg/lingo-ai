@@ -3,9 +3,9 @@
  * Cache-first for allow-listed CDN assets, network-first for same-origin
  * files (cache used as the offline fallback). User-configured AI API calls
  * and on-device model downloads are never intercepted or cached.
- * Cache name: lingo-ai-v1.
+ * Cache name: lingo-ai-v2.
  */
-const CACHE = 'lingo-ai-v1';
+const CACHE = 'lingo-ai-v2';
 
 const CDN_HOSTS = [
   'fonts.googleapis.com',

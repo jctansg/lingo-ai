@@ -1,0 +1,44 @@
+---
+import { translate } from '../lib/i18n.js';
+
+const { lang = 'en' } = Astro.props;
+const t = (key, vars) => translate(lang, key, vars);
+---
+
+<div class="sheet" id="setupSheet" hidden>
+  <div class="sheetBackdrop" data-close-setup></div>
+  <div class="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="setupTitle" data-i18n="setup.title">{t('setup.title')}</h2>
+        <p data-i18n="setup.sub">{t('setup.sub')}</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-setup aria-label={t('common.close')} title={t('common.close')} data-i18n-attr="aria-label:common.close;title:common.close">✕</button>
+    </div>
+
+    <div class="field">
+      <label for="setLearn" data-i18n="setup.learning">{t('setup.learning')}</label>
+      <select class="input" id="setLearn"></select>
+    </div>
+
+    <div class="field">
+      <label data-i18n="setup.level">{t('setup.level')}</label>
+      <div class="segRow" id="setLevel" role="group" aria-label={t('setup.levelAria')} data-i18n-attr="aria-label:setup.levelAria">
+        <button type="button" data-level="beginner" aria-selected="true" data-i18n="level.beginner">{t('level.beginner')}</button>
+        <button type="button" data-level="intermediate" aria-selected="false" data-i18n="level.intermediate">{t('level.intermediate')}</button>
+        <button type="button" data-level="advanced" aria-selected="false" data-i18n="level.advanced">{t('level.advanced')}</button>
+      </div>
+      <p class="hintLine" id="levelHint"></p>
+    </div>
+
+    <div class="field">
+      <label for="setNative"><span data-i18n="setup.speak">{t('setup.speak')}</span> <span class="opt" data-i18n="setup.nativeOpt">{t('setup.nativeOpt')}</span></label>
+      <select class="input" id="setNative"></select>
+    </div>
+
+    <div class="sheetFoot">
+      <button class="btn primary" id="setSave" type="button" data-i18n="setup.save">{t('setup.save')}</button>
+      <button class="btn ghost" id="setCancel" type="button" data-i18n="common.cancel">{t('common.cancel')}</button>
+    </div>
+  </div>
+</div>

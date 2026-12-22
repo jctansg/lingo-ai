@@ -1,0 +1,41 @@
+---
+import { translate } from '../lib/i18n.js';
+
+const { lang = 'en' } = Astro.props;
+const t = (key, vars) => translate(lang, key, vars);
+---
+
+<section id="paneStory" role="tabpanel" hidden>
+  <section class="card">
+    <div class="grid2">
+      <div class="field">
+        <label for="storyType" data-i18n="story.format">{t('story.format')}</label>
+        <select class="input" id="storyType">
+          <option value="short story" data-i18n="story.fmtShort">{t('story.fmtShort')}</option>
+          <option value="dialogue" data-i18n="story.fmtDialogue">{t('story.fmtDialogue')}</option>
+          <option value="news snippet" data-i18n="story.fmtNews">{t('story.fmtNews')}</option>
+          <option value="text message thread" data-i18n="story.fmtTexts">{t('story.fmtTexts')}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="storyLength" data-i18n="story.length">{t('story.length')}</label>
+        <select class="input" id="storyLength">
+          <option value="130" data-i18n="story.lenShort">{t('story.lenShort')}</option>
+          <option value="220" selected data-i18n="story.lenMed">{t('story.lenMed')}</option>
+          <option value="350" data-i18n="story.lenLong">{t('story.lenLong')}</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="storyTopic"><span data-i18n="story.topic">{t('story.topic')}</span> <span class="opt">optional</span></label>
+      <input class="input" id="storyTopic" type="text" />
+    </div>
+    <div class="field">
+      <label for="storyNewWords"><span data-i18n="story.newWords">{t('story.newWords')}</span> <span class="opt">optional</span></label>
+      <input class="input" id="storyNewWords" type="text" />
+    </div>
+    <button class="btn primary big" id="storyBtn" type="button" data-i18n="story.btn">{t('story.btn')}</button>
+    <p class="hintLine"><span data-i18n-html="story.hintLine" set:html={t('story.hintLine')}></span></p>
+  </section>
+  <div id="storyOut" hidden></div>
+</section>

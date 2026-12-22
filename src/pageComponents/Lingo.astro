@@ -1,0 +1,67 @@
+---
+import { translate } from '../lib/i18n.js';
+import Topbar from '../components/Topbar.astro';
+import RoleplayPane from '../components/RoleplayPane.astro';
+import StoryPane from '../components/StoryPane.astro';
+import WordsPane from '../components/WordsPane.astro';
+import GrammarPane from '../components/GrammarPane.astro';
+import Footer from '../components/Footer.astro';
+import SetupSheet from '../components/SetupSheet.astro';
+import SettingsSheet from '../components/SettingsSheet.astro';
+import ContactSheet from '../components/ContactSheet.astro';
+
+const { lang = 'en' } = Astro.props;
+const t = (key, vars) => translate(lang, key, vars);
+---
+
+<Topbar lang={lang} />
+
+<main class="wrap">
+  <div class="intro">
+    <h1 data-i18n="hero.h1">{t('hero.h1')}</h1>
+    <p data-i18n="hero.p">{t('hero.p')}</p>
+  </div>
+
+  <div class="learner" id="learnerBar">
+    <button type="button" id="editSetup" data-i18n-html="learner.line" set:html={t('learner.line')}></button>
+    <span id="pillTip" data-i18n="learner.tip">{t('learner.tip')}</span>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label={t('tabs.aria')} data-i18n-attr="aria-label:tabs.aria">
+    <button type="button" role="tab" data-tab="roleplay" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 1 1-3.3-6.4L21 4l-1 4.2"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+      <span data-i18n="tab.roleplay">{t('tab.roleplay')}</span>
+    </button>
+    <button type="button" role="tab" data-tab="story" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h7M8 10.5h5"/></svg>
+      <span data-i18n="tab.story">{t('tab.story')}</span>
+    </button>
+    <button type="button" role="tab" data-tab="words" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="14" rx="2"/><path d="M7 3h10a2 2 0 0 1 2 2v14"/><path d="M6.5 10h5M9 10v6"/></svg>
+      <span data-i18n="tab.words">{t('tab.words')}</span>
+    </button>
+    <button type="button" role="tab" data-tab="grammar" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l4-1 9.5-9.5a2.1 2.1 0 0 0-3-3L5 15z"/><path d="M4 21h16"/></svg>
+      <span data-i18n="tab.grammar">{t('tab.grammar')}</span>
+    </button>
+  </div>
+
+  <RoleplayPane lang={lang} />
+  <StoryPane lang={lang} />
+  <WordsPane lang={lang} />
+  <GrammarPane lang={lang} />
+</main>
+
+<Footer lang={lang} />
+
+<SetupSheet lang={lang} />
+<SettingsSheet lang={lang} />
+
+<div class="wordPop" id="wordPop" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<ContactSheet lang={lang} />
+
+<script>
+  import '../scripts/app.js';
+</script>
